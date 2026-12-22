@@ -1998,5 +1998,11 @@ S={ore:0,total:0,click:1,mult:0,owned:GENS.map(()=>0),t:Date.now()};ensure();foe
 (function(){function hide(){["lbw","wrw","pstw","cbw"].forEach(function(id){var e=document.getElementById(id),w=e&&e.closest(".window");if(w)w.style.setProperty("display","none","important")});try{if(S&&S.sv&&S.sv.G===2){S.sv.G=0;applySub("G")}}catch(x){}}
 setTimeout(hide,50);setInterval(hide,1500)})();
 </script>
+<script>
+/* GitHub version: auto-update check */
+(function(){function h(t){var x=5381;for(var i=0;i<t.length;i++)x=((x<<5)+x+t.charCodeAt(i))|0;return String(x>>>0)}
+function chk(){try{if(sessionStorage.getItem("imUpd")==="1")return;fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t)return;var n=h(t),o=localStorage.getItem("imIdxHash");localStorage.setItem("imIdxHash",n);if(o&&o!==n){sessionStorage.setItem("imUpd","1");location.replace(location.pathname+"?v="+n)}}).catch(function(){})}catch(e){}}
+setTimeout(chk,1500);document.addEventListener("visibilitychange",function(){if(!document.hidden){try{sessionStorage.removeItem("imUpd")}catch(e){}chk()}})})();
+</script>
 </body>
 </html>
