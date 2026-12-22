@@ -6,7 +6,7 @@
 /* diagnostics: show errors and build number on screen */
 window.__errs=[];window.addEventListener("error",function(e){window.__errs.push((e.message||"error")+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno);show()});window.addEventListener("unhandledrejection",function(e){window.__errs.push("promise: "+(e.reason&&e.reason.message||e.reason));show()});
 function show(){var b=document.getElementById("errbox");if(!b){if(!document.body)return;b=document.createElement("div");b.id="errbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a0000;color:#fff;font:12px monospace;padding:6px;max-height:40vh;overflow:auto;white-space:pre-wrap";document.body.appendChild(b)}b.textContent="ERRORS ("+window.__errs.length+"):\n"+window.__errs.join("\n")}
-document.addEventListener("DOMContentLoaded",function(){var t=document.createElement("div");t.style.cssText="position:fixed;right:4px;top:2px;z-index:99998;color:#888;font:10px monospace;pointer-events:none";t.textContent="build 91";document.body.appendChild(t)});
+document.addEventListener("DOMContentLoaded",function(){var t=document.createElement("div");t.style.cssText="position:fixed;right:4px;top:2px;z-index:99998;color:#888;font:10px monospace;pointer-events:none";t.textContent="build 93";document.body.appendChild(t)});
 </script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -2182,6 +2182,12 @@ var _skIco3=skIco;skIco=function(k){if(k.cat==="vt")return'<canvas class="ic" da
 var last=0;document.addEventListener("touchend",function(e){var n=Date.now(),bt=e.target&&e.target.closest&&e.target.closest("button");if(bt&&n-last<350){if(e.cancelable)e.preventDefault();if(!bt.disabled)bt.click()}last=n;},{passive:false});
 ["gesturestart","gesturechange","gestureend"].forEach(function(g){document.addEventListener(g,function(e){e.preventDefault()},{passive:false})});
 document.addEventListener("dblclick",function(e){if(e.target&&e.target.closest&&e.target.closest("button"))e.preventDefault()},{passive:false})})();
+/* What's new: always scrollable, Got it button always visible */
+(function(){var st=document.createElement("style");st.textContent="#wnm{align-items:flex-start!important;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}#wnm .dbox{max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:auto}#wnc{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 6px #1d1230}";document.head.appendChild(st)})();
+/* What's new: only show entries the player has not seen yet (WNV = release number of each entry) */
+var WNV={"Five new tools":76,"Rocks scale to Town Hall 40":75,"Town themes":74,"Hero outfits":74,"New miner costumes":74,"Costumes":73,"Pickaxe skins":73,"Even more cosmetics":73};
+var _wnShow=wnShow;wnShow=function(){var all=WNL,seen=(S.sv&&S.sv.wn)||0;WNL=all.filter(function(x){return(WNV[x[1]]||(x[1].indexOf("")>=0&&WNID>=72&&["Frozen Peaks","More pets and levels","Echo shop","Weekly race","Winter Festival","Frost gear icons","Skin Shop","Storage tab","Gear sprites","Pets are visible","Auto-dig"].indexOf(x[1])>=0?72:WNID))>seen});
+if(!WNL.length){WNL=all;S.sv.wn=WNID;save();return}try{_wnShow()}finally{WNL=all}};
 /* tool tier bonus on tapping */
 var _pT3=petT;petT=function(){return _pT3()*(1+.05*(S.tl||0))};
 /* ---------- UI: sub-tabs, folding, sticky bar, compact rows ---------- */
