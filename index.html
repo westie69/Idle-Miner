@@ -121,6 +121,8 @@ button.buy:disabled{background:#2a2233;color:#6f6290;cursor:default;box-shadow:0
 <section class="window"><h2>FRIENDS</h2><div id="lbw"></div></section>
 <section class="window"><h2>WEEKLY RACE</h2><div id="wrw"></div></section>
 <section class="window"><h2>WINTER FESTIVAL</h2><div id="evw"></div></section>
+<section class="window"><h2>INVENTORY</h2><div id="stnav"></div></section>
+<section class="window"><h2>COSMETICS</h2><div id="skst"></div></section>
 <section class="window"><h2>TITLES</h2><div id="titw"></div></section>
 <section class="window"><h2>WHILE YOU WERE AWAY</h2><div id="awayw"></div></section>
 <section class="window"><h2>SETTINGS &amp; SAVE</h2><div id="savew"></div></section>
@@ -1898,8 +1900,26 @@ setInterval(function(){cbPush(false)},300000);setTimeout(cbInit,1500);setInterva
 (function(){var lastT=0;function go(){if(!cbE().on||!CB.db)return;var n=Date.now();if(n-lastT<60000)return;lastT=n;cbPush(false)}
 document.addEventListener("visibilitychange",function(){if(document.hidden)go();else if(CB.info&&Date.now()-CB.info.t>240000)go()});window.addEventListener("pagehide",go);
 setInterval(function(){if(!document.hidden&&CB.info&&Date.now()-CB.info.t>240000)go()},30000)})();
+/* ===== My Skins: all owned skins, in the Storage tab ===== */
+var SKF="mi",SKH="",STV=0;
+function skIco(k){if(k.ico)return k.ico;return({mi:"⛏",he:"🛡",pe:"🐾",ca:"🕳",vi:"🏘",tp:"✨",fl:"🏅",ds:"🕳",gd:"👹",sf:"🖼"})[k.cat]||"🎨"}
+function skRender(force){var el=$("skst");if(!el)return;var o=ssG().o,e=S.ss.e,all=SHP.filter(function(k){return o[k.id]}),sig=[SKF,all.map(function(k){return k.id}).join(","),JSON.stringify(e)].join("|");if(sig===SKH&&!force)return;SKH=sig;
+var cats=SHCAT.slice();SHP.forEach(function(k){if(!cats.some(function(c){return c[0]===k.cat}))cats.push([k.cat,k.cat])});
+var h='<p class="hm2">'+all.length+" cosmetics owned. Pick a kind, then tap a skin to equip it. Tap an equipped one to remove it.</p>";
+h+='<div class="stf">'+cats.map(function(c){var tot=SHP.filter(function(k){return k.cat===c[0]&&(!k.ev||o[k.id])}).length,own=all.filter(function(k){return k.cat===c[0]}).length;return'<button data-sk="f:'+c[0]+'"'+(SKF===c[0]?' class="on"':"")+">"+c[1]+" "+own+"/"+tot+"</button>"}).join("")+"</div>";
+var shown=0;var cc=cats.filter(function(c){return c[0]===SKF})[0]||cats[0];var L=all.filter(function(k){return k.cat===cc[0]});shown=L.length;
+L.forEach(function(k){var eq=e[k.cat]===k.id,col=k.col||(k.pal&&k.pal[1])||"#c9a156",tp=SHTP[k.t]?SHTP[k.t][0]:"Event";h+='<div class="row"'+(eq?' style="box-shadow:inset 0 0 0 2px #c9a156"':"")+'><span class="i" style="background:'+col+'33">'+skIco(k)+'</span><div class="t"><b>'+k.n.replace(/[&<>]/g,"")+'</b><small>'+(k.ev?"Event":tp)+(eq?" · equipped":"")+'</small></div><button class="buy" data-sk="e:'+k.id+'">'+(eq?"Unequip":"Equip")+"</button></div>"});
+if(!shown)h+='<p class="hm2">You do not own any of these yet. Buy some in Village → Market → Skin Shop.</p>';
+el.innerHTML=h}
+(function(){var el=$("skst");if(!el)return;el.addEventListener("click",function(ev){var b=ev.target.closest("[data-sk]");if(!b)return;var a=b.dataset.sk,v=a.slice(2);if(a.charAt(0)==="f"){SKF=v;skRender(1);return}var k=SHI[v];if(!k||!ssG().o[v])return;if(S.ss.e[k.cat]===v)delete S.ss.e[k.cat];else S.ss.e[k.cat]=v;save();try{draw()}catch(x){}skRender(1);try{if(typeof shRender==="function")shRender(1);if(k.cat==="fl"&&typeof lbPush==="function")lbPush(true)}catch(x){}});
+setInterval(function(){if(TAB==="V"&&!document.hidden)skRender()},800);skRender(1)})();
+
+/* Storage: Hero gear | Cosmetics switch */
+function stvApply(){var a=$("storw"),b=$("skst");[[a,STV===0],[b,STV===1]].forEach(function(x){var w=x[0]&&x[0].closest(".window");if(w){if(x[1])w.style.removeProperty("display");else w.style.setProperty("display","none","important")}});
+var n=$("stnav");if(n){var h='<div class="stf"><button data-stv="0"'+(STV===0?' class="on"':"")+'>⚔ Hero gear</button><button data-stv="1"'+(STV===1?' class="on"':"")+'>🎨 Cosmetics</button></div>';if(n.dataset.h!==h){n.dataset.h=h;n.innerHTML=h}}}
+(function(){var n=$("stnav");if(!n)return;n.addEventListener("click",function(e){var b=e.target.closest("[data-stv]");if(!b)return;STV=+b.dataset.stv;stvApply();if(STV===1)skRender(1)});stvApply();setInterval(stvApply,500)})();
 /* ---------- UI: sub-tabs, folding, sticky bar, compact rows ---------- */
-const SUBG={M:[["⛏ Upgrades",["mups","rocks","pets"]],["👷 Workers",["gens"]]],V:[["🏠 Buildings",["blds"]],["🛡 Heroes",["hpanel"]],["🛒 Market",["merchw","trader","skinw"]],["🎒 Storage",["storw"]]],G:[["🏆 Goals",["goals"]],["✨ Ascend",["presti"]],["👥 Friends",["lbw","wrw"]],["❄ Event",["evw"]],["🏷 Titles",["titw"]],["ℹ Info",["awayw","how","stats","cosm","savew","pstw","cbw"]]]};
+const SUBG={M:[["⛏ Upgrades",["mups","rocks","pets"]],["👷 Workers",["gens"]]],V:[["🏠 Buildings",["blds"]],["🛡 Heroes",["hpanel"]],["🛒 Market",["merchw","trader","skinw"]],["🎒 Storage",["stnav","storw","skst"]]],G:[["🏆 Goals",["goals"]],["✨ Ascend",["presti"]],["👥 Friends",["lbw","wrw"]],["❄ Event",["evw"]],["🏷 Titles",["titw"]],["ℹ Info",["awayw","how","stats","cosm","savew","pstw","cbw"]]]};
 const winOf=id=>{const e=$(id);return e&&e.closest(".window")};
 function subLabel(k,i){return SUBG[k][i][0]}
 function applySub(k){S.sv=S.sv||{};const a=Math.min(S.sv[k]||0,SUBG[k].length-1);SUBG[k].forEach((g,i)=>g[1].forEach(id=>{const w=winOf(id);if(w)w.classList.toggle("sgh",i!==a)}));const nav=$("sub_"+k);if(nav)[...nav.children].forEach((b,i)=>{b.className=i===a?"on":"";b.textContent=subLabel(k,i)})}
