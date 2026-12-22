@@ -5,7 +5,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Idle Miner</title>
 <meta name="claude:search" content="Idle Miner is a clicker and idle game with detailed pixel art. Tap the glowing ore core, hire miners, and buy knights, archers and mages to defend against goblin, skeleton, bat and ogre waves. Progress saves in the browser.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -80,6 +79,7 @@ button.buy:disabled{background:#2a2233;color:#6f6290;cursor:default;box-shadow:0
 #cfx{position:fixed;inset:0;background:rgba(8,5,16,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;cursor:pointer;padding:12px;box-sizing:border-box}#cfx[hidden]{display:none}#cfxc{width:min(94vw,500px);image-rendering:pixelated;border:3px solid #c9a156;border-radius:8px}#cfxl{width:min(94vw,500px);max-height:30vh;overflow:auto;margin-top:8px}.cl{font-size:14px;padding:3px 4px;animation:cin .35s ease-out;text-shadow:0 1px 0 #000}@keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#cfxh{color:#cdbf9a;font-size:12px;margin:8px 0 0}
 .tscroll{max-height:260px;overflow:auto}
 </style>
+<style>body{padding-top:max(0px,calc(env(safe-area-inset-top,0px) - 12px))!important}#sub_G button:nth-child(3){display:none!important}</style>
 </head>
 <body>
 <main>
@@ -1992,6 +1992,11 @@ let armed=false;
 $("reset").onclick=function(){
 if(!armed){armed=true;this.textContent="Tap again to confirm";setTimeout(()=>{armed=false;this.textContent="Reset progress"},3000);return}
 S={ore:0,total:0,click:1,mult:0,owned:GENS.map(()=>0),t:Date.now()};ensure();foes=[];projs=[];HP={};DN={};LS=0;core=cmax();fx=[];ghosts=[];save();renderHeroes();buildBlds();renderRocks();armed=false;this.textContent="Reset progress";$("msg").textContent="";draw()};
+</script>
+<script>
+/* GitHub version: Claude-only features are hidden */
+(function(){function hide(){["lbw","wrw","pstw","cbw"].forEach(function(id){var e=document.getElementById(id),w=e&&e.closest(".window");if(w)w.style.setProperty("display","none","important")});try{if(S&&S.sv&&S.sv.G===2){S.sv.G=0;applySub("G")}}catch(x){}}
+setTimeout(hide,50);setInterval(hide,1500)})();
 </script>
 </body>
 </html>
